@@ -2,13 +2,13 @@
 
   <PropertyGroup>
     <!--
-      同時對 net8.0 與 net10.0 跑一遍，確認套件多目標後兩端的資產都真的能被消費。
-      netstandard2.0 / 2.1 資產無法由測試專案直接參照（測試專案不能以 netstandard 為目標），
-      它們的正確性由五個 TFM 的編譯結果保證。
-      Runs against both ends of the target set; the netstandard assets are covered by compilation instead,
-      since a test project cannot target netstandard.
+      只對 net10.0 跑測試。net8.0 於 2026-11 結束支援,測試專案不再以它為目標,
+      免得 CI 還得多裝一個快要 EOL 的執行階段;套件的 net8.0 / netstandard2.x 資產
+      仍由多目標編譯保證能建置(測試專案不能以 netstandard 為目標)。
+      Tests run on net10.0 only. net8.0 reaches end of life in 2026-11, so the test project no longer
+      targets it; the package's net8.0 / netstandard assets are still covered by multi-target compilation.
     -->
-    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

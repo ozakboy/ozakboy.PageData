@@ -20,13 +20,13 @@ jobs:
         with:
           fetch-depth: 0   # SourceLink 需要完整歷史
 
-      # 測試專案同時對 net8.0 與 net10.0 執行,兩個執行階段都要裝。
+      # 測試專案只對 net10.0 執行,所以只裝 10.0 SDK。
+      # 函式庫仍多目標含 net8.0,但編譯它只需要 NuGet 上的 targeting pack(Microsoft.NETCore.App.Ref),
+      # 不需要 8.0 執行階段;已在只有 10.0 SDK 的環境實測 build + test 全綠。
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: |
-            8.0.x
-            10.0.x
+          dotnet-version: 10.0.x
 
       # 本 repo 沒有 packages.lock.json,setup-dotnet 內建的 cache 無從算出 key,
       # 因此直接快取 NuGet 全域套件資料夾,以所有 csproj 的雜湊當 key。

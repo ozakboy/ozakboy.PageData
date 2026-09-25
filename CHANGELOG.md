@@ -8,6 +8,28 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### 變更 / Changed
+
+- 測試專案改為只以 `net10.0` 為目標(原為 `net8.0;net10.0`):net8.0 於 2026-11 結束支援,測試不再跟著它跑;
+  套件本身的目標框架不變,net8.0 / netstandard2.x 資產仍由多目標編譯保證。CI 因此只安裝 10.0 SDK。
+  The test project now targets `net10.0` only (was `net8.0;net10.0`): net8.0 reaches end of life in 2026-11.
+  The package's own targets are unchanged; the net8.0 / netstandard assets are still covered by multi-target
+  compilation. CI now installs only the 10.0 SDK.
+- 套件中繼資料:版權年份改為 `2022-2026`(首次 commit 是 2022 年);MIT 授權不需要安裝時接受授權,
+  `PackageRequireLicenseAcceptance` 改為 `false`。
+  Package metadata: copyright range is now `2022-2026` (first commit was in 2022); `PackageRequireLicenseAcceptance`
+  is now `false`, since MIT needs no acceptance dialog.
+
+### 移除 / Removed
+
+- 從版控移除 Visual Studio 的個人設定與發行設定檔(`.vs/**`、`*.csproj.user`、`Properties/PublishProfiles/*.pubxml`
+  與 `*.pubxml.user`),這些檔案本來就在 `.gitignore` 裡,只是早年誤入版控。不影響套件內容。
+  Removed Visual Studio per-user and publish-profile files (`.vs/**`, `*.csproj.user`,
+  `Properties/PublishProfiles/*.pubxml` and `*.pubxml.user`) from version control; they were already ignored
+  by `.gitignore` and had been committed by mistake. No effect on the package.
+
 ## [1.2.1] - 2026-09-13
 
 ### 問題修正 / Fixed

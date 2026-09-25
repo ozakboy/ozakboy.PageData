@@ -87,7 +87,8 @@ Full changelog: https://github.com/ozakboy/ozakboy.PageData/blob/main/CHANGELOG.
     </PackageReleaseNotes>
 
     <!-- 版權宣告 -->
-    <Copyright>Copyright (c) 2024 ozakboy</Copyright>
+    <!-- 起始年是首次 commit 的 2022 年,不是舊寫法的 2024 / The range starts at the first commit (2022) -->
+    <Copyright>Copyright (c) 2022-2026 ozakboy</Copyright>
 
     <!-- 專案連結 -->
     <PackageProjectUrl>https://github.com/ozakboy/ozakboy.PageData</PackageProjectUrl>
@@ -103,9 +104,13 @@ Full changelog: https://github.com/ozakboy/ozakboy.PageData/blob/main/CHANGELOG.
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
 
-    <!-- 授權設定 -->
+    <!--
+      授權設定:MIT 是寬鬆授權,不需要使用者在安裝時按下「接受」,
+      設成 true 只會在 Visual Studio 多跳一個對話框,對 MIT 沒有任何法律意義。
+      MIT is permissive; requiring license acceptance only adds a pointless dialog in Visual Studio.
+    -->
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
 
   </PropertyGroup>
 
