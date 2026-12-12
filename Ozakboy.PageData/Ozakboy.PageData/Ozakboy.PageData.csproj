@@ -16,7 +16,7 @@
     <PackageId>Ozakboy.PageData</PackageId>
     <AssemblyName>Ozakboy.PageData</AssemblyName>
     <RootNamespace>Ozakboy.PageData</RootNamespace>
-    <PackageVersion>1.2.1</PackageVersion>
+    <PackageVersion>1.2.2</PackageVersion>
     <Authors>ozakboy</Authors>
 
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
@@ -52,6 +52,13 @@
     <Title>Ozakboy.PageData - Simple .NET Pagination Library</Title>
     <!-- PackageReleaseNotes 每次發版更新；與 CHANGELOG.md 的英文段落對齊 -->
     <PackageReleaseNotes>
+v1.2.2 — Documentation fix. The code is unchanged.
+
+FIXED:
+- README examples now use positional arguments: ToPageData(1, 10). The actual parameter names are
+  _page and _Limit, so copying the old ToPageData(page: 1, limit: 10) example caused compile error CS1739.
+- Removed the invalid ... from the collection initializer in the examples.
+
 v1.2.1 — Bug fix.
 
 FIXED:

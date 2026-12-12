@@ -8,6 +8,18 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.2] - 2026-12-13
+
+純文件修正,程式碼沒有任何變更。
+Documentation fix only. The code is unchanged.
+
+### 問題修正 / Fixed
+
+- README 範例改用位置參數:`ToPageData(1, 10)`。實際參數名稱是 `_page` 與 `_Limit`,照抄舊範例的 `ToPageData(page: 1, limit: 10)` 會出現編譯錯誤 CS1739。
+  README examples now use positional arguments: `ToPageData(1, 10)`. The actual parameter names are `_page` and `_Limit`, so copying the old `ToPageData(page: 1, limit: 10)` example caused compile error CS1739.
+- 移除範例集合初始設定式中不合法的 `...`。
+  Removed the invalid `...` from the collection initializer in the examples.
+
 ## [1.2.1] - 2026-09-13
 
 ### 問題修正 / Fixed
