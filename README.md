@@ -73,16 +73,16 @@ Abstract base class for search parameters:
 using Ozakboy.PageData;
 
 // With List<T>
-var myList = new List<string>() { "item1", "item2", "item3", ... };
-var pagedResult = myList.ToPageData(page: 1, limit: 10);
+var myList = new List<string>() { "item1", "item2", "item3" };
+var pagedResult = myList.ToPageData(1, 10);   // page 1, 10 items per page (positional arguments)
 
 // With IQueryable (e.g., Entity Framework)
 var query = dbContext.Users.Where(u => u.IsActive);
-var pagedUsers = query.ToPageData(page: 1, limit: 10);
+var pagedUsers = query.ToPageData(1, 10);
 
 // With IEnumerable
 IEnumerable<Product> products = GetProducts();
-var pagedProducts = products.ToPageData(page: 1, limit: 10);
+var pagedProducts = products.ToPageData(1, 10);
 ```
 
 ### With Data Transformation

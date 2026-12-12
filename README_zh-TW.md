@@ -72,16 +72,16 @@ dotnet add package Ozakboy.PageData
 using Ozakboy.PageData;
 
 // 使用 List<T>
-var myList = new List<string>() { "項目1", "項目2", "項目3", ... };
-var pagedResult = myList.ToPageData(page: 1, limit: 10);
+var myList = new List<string>() { "項目1", "項目2", "項目3" };
+var pagedResult = myList.ToPageData(1, 10);   // 第 1 頁、每頁 10 筆（位置參數）
 
 // 使用 IQueryable（例如 Entity Framework）
 var query = dbContext.Users.Where(u => u.IsActive);
-var pagedUsers = query.ToPageData(page: 1, limit: 10);
+var pagedUsers = query.ToPageData(1, 10);
 
 // 使用 IEnumerable
 IEnumerable<Product> products = GetProducts();
-var pagedProducts = products.ToPageData(page: 1, limit: 10);
+var pagedProducts = products.ToPageData(1, 10);
 ```
 
 ### 資料轉換範例
